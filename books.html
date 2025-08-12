@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookWave | Book Store</title>
+    <!-- Font link -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <!-- icon link -->
+    <link rel="stylesheet"
+    href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+
+    <link rel="stylesheet" href="books.css">
+</head>
+
+<body>
+    <header>
+        <div class="top-bar">
+            <div class="contact-info">
+                <div class="contact-info-logo">
+                    <i class='bx bxs-phone' ></i>
+                </div>
+                <a href="tel:+94762456875">+94 762456875</a>
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class='bx bxl-facebook'></i></a>
+                <a href="#"><i class='bx bxl-instagram' ></i></a>
+                <a href="#"><i class='bx bxl-linkedin' ></i></a>
+                <a href="#"><i class='bx bxl-twitter' ></i></a>
+            </div>
+        </div>
+
+        <div class="main-header">
+               
+        <div class="home">
+            <a href="main.html"><i class='bx bxs-grid-alt' ></i></a>
+        </div>
+
+        <div class="logo">
+            <img src="Images/L00.png" alt="Logo">
+        </div>
+        <div class="user-options">
+            <a href="signup.html"><i class='bx bx-user'></i></a> | 
+            <a href="#"><div id="cart-icon">
+                <i class="bx bxs-cart"></i>
+                <span id="cart-count" class="cart-badge">0</span>
+            </div>
+            </a>  | 
+            <a href="#"><div id="wishlist-icon">
+                    <i class='bx bxs-heart'></i>
+                    <span id="wishlist-count" class="wishlist-badge">0</span>
+               
+            </div>
+            
+            </i></a>
+        </div>
+        
+    </div>
+    <!-- Modal Form -->
+    <div id="popup-form" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Sign In / Sign Up</h2>
+            <form action="/submit_form" method="POST">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required><br>
+
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required><br>
+               <div class="extra"><div class="forget-psw"><a href="#"> Forget Password</a></div>
+            <div class="creat-acc"><a href="#">Create a account</a></div></div> 
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+    </div>
+    
+  
+    </header>
+   <div class="body-content">
+    <section class="filter-section">
+        <div class="filter-container">
+    
+            <label for="price-min" class="price-bar">Price:</label>
+            <div class="price-range">
+                <input type="number" id="price-min" placeholder="Rs. Min" oninput="filterBooks()">
+                <span>to</span>
+                <input type="number" id="price-max" placeholder="Rs. Max" oninput="filterBooks()">
+            </div>
+    
+            <button class="filter-button" onclick="filterBooks()">Filter</button>
+    
+            <div class="filter-category-type">
+                <p>Book type <button id="filter-toggle1">+</button></p>
+                <div class="type-items hidden" id="checkboxes1">
+                    <input type="checkbox" id="book" onclick="filterBooks()"> Books<br>
+                    <input type="checkbox" id="e-book" onclick="filterBooks()"> E - Books
+                </div>
+            </div>
+    
+            <div class="filter-category-lan">
+                <p>Languages <button id="filter-toggle2">+</button></p>
+                <div class="lan-items hidden" id="checkboxes2">
+                    <input type="checkbox" id="english" onclick="filterBooks()"> English<br>
+                    <input type="checkbox" id="sinhala" onclick="filterBooks()"> Sinhala
+                </div>
+            </div>
+    
+            <div class="filter-category-age">
+                <p>Age <button id="filter-toggle3">+</button></p>
+                <div class="age-items hidden" id="checkboxes3">
+                    <input type="checkbox" id="0-5" onclick="filterBooks()"> Children (0-5 years)<br>
+                    <input type="checkbox" id="6-12" onclick="filterBooks()"> Children (6-12 years)<br>
+                    <input type="checkbox" id="13-18" onclick="filterBooks()"> Young Adults (13-18 years)<br>
+                    <input type="checkbox" id="adults" onclick="filterBooks()"> Adults
+                </div>
+            </div>
+    
+            <div class="filter-category-avl">
+                <p>Availability <button id="filter-toggle4">+</button></p>
+                <div class="stocks hidden" id="checkboxes4">
+                    <input type="checkbox" id="in-stock" onclick="filterBooks()"> In Stock<br>
+                    <input type="checkbox" id="out-of-stock" onclick="filterBooks()"> Out of Stock
+                </div>
+            </div>
+    
+            <div class="filter-category-cta">
+                <p>Category <button id="filter-toggle5">+</button></p>
+                <div class="cta-items hidden" id="checkboxes5">
+                    <input type="checkbox" id="children" onclick="filterBooks()">Children<br>
+                    <input type="checkbox" id="fiction" onclick="filterBooks()">Fiction<br>
+                    <input type="checkbox" id="non-fiction" onclick="filterBooks()">Non-Fiction<br>
+                    <input type="checkbox" id="educational" onclick="filterBooks()">Educational
+                    
+                </div>
+            </div>
+    
+        </div>
+    </section>
+    
+
+    <section class="product-section">
+        <div class="sorting-pagination-container">
+            <!-- Sorting -->
+            <div class="sorting-container">
+                <label for="sort-products">Sort by:</label>
+                <select id="sort-products" onchange="sortBooks()" class="options">
+                    <option value="alphabetically-asc">Alphabetically, A-Z</option>
+                    <option value="alphabetically-desc">Alphabetically, Z-A</option>
+                    <option value="price-asc">Price, Low to High</option>
+                    <option value="price-desc">Price, High to Low</option>
+                </select>
+            </div>
+        
+            <!-- Pagination Info -->
+            <div class="pagination-info">
+                <p>Showing 1 - 8 of 10 results</p>
+                <label for="items-per-page">Show:</label>
+                <select id="items-per-page" onchange="changeItemsPerPage()" class="options">
+                    <option value="2">2</option>
+                    <option value="5">5</option>
+                    <option value="8">8</option>
+                </select>
+            </div>
+        
+        </div>
+        
+        <!-- Add this container to hold products -->
+        <div class="product-section">
+            <div class="products-container grid-view">
+                <!-- Products will be dynamically inserted here -->
+            </div>
+        
+            
+            
+        </div>
+        
+
+        <div class="products-container" id="product-grid">
+            <div class="product-card" data-price="1200.00" data-availability="in-stock" data-type="book" data-Category="cta-education" data-language="english" data-age="adults">
+                <img src="Images/The Road to Recognition.jpg" alt="Book 1">
+                <h3>The Road to recognition</h3>
+                <p>Rs.1200.00</p>
+                <button class="addtocart-button" id="add-to-cart-button">Add to Cart</button>
+                <button class="add-to-wishlist-button" onclick="toggleWishlist(this)">
+                    <i class='bx bx-heart' style="color: #173f5f;"></i>
+                </button>
+                
+            </div>
+            <div class="product-card" data-price="450.00" data-availability="in-stock" data-type="e-book" data-Category="children" data-language="english" data-age="6-12">
+                <img src="Images/Alice first day at.jpeg" alt="Book 1">
+                <h3>Alice First day at School</h3>
+                <p>Rs.450.00</p>
+                <button class="addtocart-button"  onclick="addToCart(1, 'The Road to Recognition', 19.99)">Add to Cart</button>
+                <button class="add-to-wishlist-button" onclick="toggleWishlist(this)">
+                    <i class='bx bx-heart' style="color: #173f5f;"></i>
+                </button>
+
+                     
+             
+            </div>
+            <div class="product-card" data-price="1400.00" data-availability="in-stock" data-type="e-book" data-Category="fiction" data-language="english" data-age="adults">
+                <img src="Images/All-My-Loving.jpg" alt="Book 1">
+                <h3>All My Loving</h3>
+                <p>Rs.1400.00</p>
+                <button class="addtocart-button"  onclick="addToCart(1, 'The Road to Recognition', 19.99)">Add to Cart</button>
+                <button class="add-to-wishlist-button" onclick="toggleWishlist(this)">
+                    <i class='bx bx-heart' style="color: #173f5f;"></i>
+                </button>
+            </div>
+
+            <div class="product-card" data-price="2500.00" data-availability="in-stock" data-type="book" data-Category="non-fiction" data-language="english" >
+                <img src="Images/Battlefield of the Mind.jpeg" alt="Book 1">
+                <h3>Battlefield of the Mind</h3>
+                <p>Rs.2500.00</p>
+                <button class="addtocart-button"  onclick="addToCart(1, 'The Road to Recognition', 19.99)">Add to Cart</button>
+                <button class="add-to-wishlist-button" onclick="toggleWishlist(this)">
+                    <i class='bx bx-heart' style="color: #173f5f;"></i>
+                </button>
+
+            </div>
+            <div class="product-card" data-price="3500.00" data-availability="in-stock" data-type="e-book" data-Category="fiction" data-language="english" data-age="adults">
+                <img src="Images/The sound of the hours.jpeg" alt="Book 2">
+                <h3>The sound of the hours</h3>
+                <p>Rs.3500.00</p>
+                <button class="addtocart-button"  onclick="addToCart(1, 'The Road to Recognition', 19.99)">Add to Cart</button>
+                <button class="add-to-wishlist-button" onclick="toggleWishlist(this)">
+                    <i class='bx bx-heart' style="color: #173f5f;"></i>
+                </button>
+
+            </div>
+            <div class="product-card" data-price="4500.00" data-availability="out-of-stock" data-type="book" data-Category="non-fiction" data-language="english" >
+                <img src="Images/mind-connection.webp" alt="Book 3">
+                <h3>The Mind Connection</h3>
+                <p>Rs.4500.00</p>
+                <button class="addtocart-button"  onclick="addToCart(1, 'The Road to Recognition', 19.99)">Add to Cart</button>
+                <button class="add-to-wishlist-button" onclick="toggleWishlist(this)">
+                    <i class='bx bx-heart' style="color: #173f5f;"></i>
+                </button>
+
+            </div>
+            <div class="product-card" data-price="850.00" data-availability="out-of-stock" data-type="book" data-Category="children"  data-language="sinhala" data-age="13-18">
+                <img src="Images/apuru yaluwo.jpg" alt="Book 3">
+                <h3>Apuru Yaluwo</h3>
+                <p>Rs.850.00</p>
+                <button class="addtocart-button"  onclick="addToCart(1, 'The Road to Recognition', 19.99)">Add to Cart</button>
+                <button class="add-to-wishlist-button" onclick="toggleWishlist(this)">
+                    <i class='bx bx-heart' style="color: #173f5f;"></i>
+                </button>
+            </div>
+
+            <div class="product-card" data-price="1000.00" data-availability="out-of-stock" data-type="book" data-Category="fiction"   data-language="sinhala" data-age="adults">
+                <img src="Images/bakini mala.png" alt="Book 3">
+                <h3>Bakini Mala</h3>
+                <p>Rs.1000.00</p>
+                <button class="addtocart-button"  onclick="addToCart(1, 'The Road to Recognition', 19.99)">Add to Cart</button>
+                <button class="add-to-wishlist-button" onclick="toggleWishlist(this)">
+                    <i class='bx bx-heart' style="color: #173f5f;"></i>
+                </button>
+
+            </div>
+
+            <div class="product-card" data-price="400.00" data-availability="out-of-stock" data-type="e-book" data-Category="children"   data-language="english" data-age="6-12">
+                <img src="Images/clever fox.jpeg" alt="Book 3">
+                <h3>The Clever Fox</h3>
+                <p>Rs.400.00</p>
+                <button class="addtocart-button"  onclick="addToCart(1, 'The Road to Recognition', 19.99)">Add to Cart</button>
+                <button class="add-to-wishlist-button" onclick="toggleWishlist(this)">
+                    <i class='bx bx-heart' style="color: #173f5f;"></i>
+                </button>
+            </div>
+
+            <div class="product-card" data-price="4500.00" data-availability="in-stock" data-type="e-book" data-Category="fiction" data-language="english" data-age="adults">
+                <img src="Images/greater love.jpg" alt="Book 3">
+                <h3>A Greater Love</h3>
+                <p>Rs.4500.00</p>
+                <button class="addtocart-button"  onclick="addToCart(1, 'The Road to Recognition', 19.99)">Add to Cart</button>
+                <button class="add-to-wishlist-button" onclick="toggleWishlist(this)">
+                    <i class='bx bx-heart' style="color: #173f5f;"></i>
+                </button>
+
+            </div>
+          
+
+            <div class="product-card" data-price="3500.00" data-availability="in-stock" data-type="book" data-Category="fiction" data-language="english" data-age="adults">
+                <img src="Images/no other vhoice.jpeg" alt="Book 3">
+                <h3>No Other Choice</h3>
+                <p>Rs.3500.00</p>
+                <button class="addtocart-button"  onclick="addToCart(1, 'The Road to Recognition', 19.99)">Add to Cart</button>
+                <button class="add-to-wishlist-button" onclick="toggleWishlist(this)">
+                    <i class='bx bx-heart' style="color: #173f5f;"></i>
+                </button>
+
+            </div>
+
+            <div class="product-card" data-price="500.00" data-availability="in-stock" data-type="book" data-Category="children" data-language="english" data-age="6-12">
+                <img src="Images/sleeping beauty.jpeg" alt="Book 3">
+                <h3>Sleeping Beauty</h3>
+                <p>Rs.500.00</p>
+                <button class="addtocart-button"  onclick="addToCart(1, 'The Road to Recognition', 19.99)">Add to Cart</button>
+                <button class="add-to-wishlist-button" onclick="toggleWishlist(this)">
+                    <i class='bx bx-heart' style="color: #173f5f;"></i>
+                </button>
+
+            </div>
+
+            <div class="product-card" data-price="900.00" data-availability="in-stock" data-type="book" data-Category="educational" data-language="english" data-age="6-12">
+                <img src="Images/The stories of english.jpeg" alt="Book 3">
+                <h3>The Stories od English</h3>
+                <p>Rs.900.00</p>
+                <button class="addtocart-button"  onclick="addToCart(1, 'The Road to Recognition', 19.99)">Add to Cart</button>
+                <button class="add-to-wishlist-button" onclick="toggleWishlist(this)">
+                    <i class='bx bx-heart' style="color: #173f5f;"></i>
+                </button>
+
+            </div>
+            <div class="product-card" data-price="2500.00" data-availability="in-stock" data-type="book" data-Category="fiction" data-language="english" >
+                <img src="Images/this house is hunted.jpeg" alt="Book 3">
+                <h3>This House is Haunted</h3>
+                <p>Rs.2500.00</p>
+                <button class="addtocart-button"  onclick="addToCart(1, 'The Road to Recognition', 19.99)">Add to Cart</button>
+                <button class="add-to-wishlist-button" onclick="toggleWishlist(this)">
+                    <i class='bx bx-heart' style="color: #173f5f;"></i>
+                </button>
+
+            </div>
+
+            <div class="product-card" data-price="1000.00" data-availability="in-stock" data-type="e-book" data-Category="children" data-language="english" data-age="6-12">
+                <img src="Images/traditional tales.jpeg" alt="Book 3">
+                <h3>Traditional Tales Collections</h3>
+                <p>Rs.1000.00</p>
+                <button class="addtocart-button"  onclick="addToCart(1, 'The Road to Recognition', 19.99)">Add to Cart</button>
+                <button class="add-to-wishlist-button" onclick="toggleWishlist(this)">
+                    <i class='bx bx-heart' style="color: #173f5f;"></i>
+                </button>
+
+            </div>
+
+            <div class="product-card" data-price="800.00" data-availability="in-stock" data-type="book" data-Category="children" data-language="sinhala" data-age="13-18">
+                <img src="Images/yowun weeraynge hapankanm.jpg" alt="Book 3">
+                <h3>Yovun Virayange Hapankam</h3>
+                <p>Rs.800.00</p>
+                <button class="addtocart-button"  onclick="addToCart(1, 'The Road to Recognition', 19.99)">Add to Cart</button>
+                <button class="add-to-wishlist-button" onclick="toggleWishlist(this)">
+                    <i class='bx bx-heart' style="color: #173f5f;"></i>
+                </button>
+
+            </div>
+        </div>
+
+        <div class="products-container" id="product-grid">
+           
+        </div>
+        
+        <!-- Pagination controls -->
+        <div id="pagination-controls">
+            <button id="prev-page" disabled>Previous</button>
+            <span id="page-info"></span>
+            <button id="next-page">Next</button>
+        </div>
+        
+     
+    
+</div> 
+
+<footer>
+    <div class="footer-container">
+        <div class="logo-section">
+            <img src="Images/LOG0.png" alt="Logo" class="logo">
+            <p>The BookWave(pvt)Ltd,<br>No.7, ABC road, Kaluwella, Galle, Sri Lanka</p>
+            <div class="social-icons3">
+              <a href="#"><i class='bx bxl-facebook-circle' ></i>
+              <a href="#"><i class='bx bxl-twitter' ></i></a>
+              <a href="#"><i class='bx bxl-instagram-alt' ></i></a>
+            </div>
+            
+        </div>
+
+        <div class="explore-section">
+            <h4>Explore</h4>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Books</a></li>
+                <li><a href="#">New Release</a></li>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Sign in/Sign up</a></li>
+            </ul>
+        </div>
+
+        <div class="Customer-Service">
+            <h4>Customer Service</h4>
+        
+            <ul>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Delivary Details</a></li>
+                <li><a href="#">Terms and conditions</a></li>
+            </ul>
+
+        </div>
+
+        
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2024 BookWave Book Store. All Rights Reserved.</p>
+        <div class="Privacy">
+        <a href="#" >Privacy</a>  |  <a href="#">Terms of Service</a>
+        </div> 
+          
+    </div>
+</footer>
+
+   
+    <script src="books.js"></script>
+
+</body>
+</html>
